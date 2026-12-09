@@ -1,0 +1,24 @@
+plugins {
+  id 'java'
+  id 'io.quarkus' version '3.40.2'
+}
+
+repositories {
+  mavenCentral()
+}
+
+dependencies {
+  implementation enforcedPlatform('io.quarkus.platform:quarkus-bom:3.40.2')
+  implementation 'io.quarkus:quarkus-grpc'
+
+  testImplementation 'io.quarkus:quarkus-junit'
+}
+
+java {
+  sourceCompatibility = JavaVersion.VERSION_17
+  targetCompatibility = JavaVersion.VERSION_17
+}
+
+tasks.withType(Test).configureEach {
+  useJUnitPlatform()
+}

@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package repro.callcredentials;
+
+option java_multiple_files = true;
+option java_package = "org.example.callcredentials";
+option java_outer_classname = "TokenProbeProto";
+
+// Changelog
+// 2026-12-09 Added service TokenProbe and its request/response messages.
+
+service TokenProbe {
+  // Reports whether the incoming call carried a Bearer authorization header.
+  rpc CheckAuthorization(ProbeRequest) returns (ProbeResponse) {}
+}
+
+message ProbeRequest {
+  string probe = 1;
+}
+
+message ProbeResponse {
+  bool authorization_header_present = 1;
+  bool bearer_prefix_present = 2;
+}
